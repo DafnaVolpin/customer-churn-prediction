@@ -8,6 +8,7 @@ debugpy==1.8.22
 et_xmlfile==2.0.0
 executing==2.3.0
 fonttools==4.68.0
+imbalanced-learn==0.14.2
 ipykernel==7.4.0
 ipython==9.19.1
 ipython_pygments_lexers==1.1.1
@@ -37,6 +38,7 @@ pyzmq==27.3.0
 scikit-learn==1.9.1
 scipy==1.18.1
 seaborn==0.13.2
+sklearn-compat==0.1.6
 stack-data==0.6.3
 threadpoolctl==3.8.0
 tornado==6.6.1
