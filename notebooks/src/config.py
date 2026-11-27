@@ -1,0 +1,16 @@
+from pathlib import Path
+
+
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+
+DATA_DIR = PROJECT_DIR / "data"
+
+# set the path to your project's data files below
+RAW_DATA = DATA_DIR / "subscription_churn_dataset.csv"
+
+# set the path to your project's model files below
+MODELS_DIR = PROJECT_DIR / "models"
+
+# add any other paths you need below
+REPORTS_DIR = PROJECT_DIR / "reports"
+IMAGES_DIR = REPORTS_DIR / "images"
