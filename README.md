@@ -12,7 +12,7 @@ The data is a [public subscription dataset](https://www.kaggle.com/datasets/aadi
 
 Scored on a test set of 20,000 customers it never saw, the final model catches **65%** of the customers who leave (415 of 640). The price is false alarms: 32% of the customers who stay are flagged too, which is why the team works the list from the riskiest customer down instead of calling everyone flagged.
 
-## The decision a recruiter should look for
+## The decision we made:
 
 Accuracy is the wrong score here. A model that never flags anyone is 97% accurate and still useless, because it finds none of the customers who leave.
 
