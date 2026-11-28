@@ -1,61 +1,75 @@
-# Customer churn prediction
+**Customer Churn Prediction**
 
-Customer Churn Prediction – Machine Learning Project | Bar-Ilan University
+![100,000 customers](https://img.shields.io/badge/customers-100%2C000-6D28D9)
+![3.2% leave](https://img.shields.io/badge/customers_who_leave-3.2%25-6D28D9)
+![Logistic regression](https://img.shields.io/badge/chosen_model-logistic_regression-4C1D95)
 
-Predicts which customers of a subscription service will churn, using 100,000 customer records with demographics, usage, billing, support, and feedback data.
+A subscription company loses a customer every time someone cancels. Winning a new customer costs more than keeping one, but a success team cannot call everyone. This project ranks the customers most likely to leave, explains why, and turns that list into a weekly plan.
 
-Project structure based on [Cookiecutter Data Science](https://drivendata.github.io/cookiecutter-data-science/).
+The data is a [public subscription dataset](https://www.kaggle.com/datasets/aadinathr/subscription-churn-prediction-dataset): 100,000 customers, one row each, with how they use the product, how they pay, and how they feel about the service. About **3 in 100 cancel**.
 
-## Project layout
+![Confusion matrix of the final model](reports/images/confusion_matrix.png)
 
-```
-├── .env.example       <- Template for the environment variables file (copy to `.env`, do not commit `.env`)
-├── .gitignore         <- Files and directories Git should ignore
-├── requirements.txt   <- Requirements file to reproduce the analysis environment
-├── README.md          <- Main README for developers using this project.
-|
-├── data               <- Data files for the project.
-|
-├── models             <- Trained and serialized models, model predictions, or model summaries
-|
-├── notebooks          <- Jupyter notebooks. The naming convention is a number (for ordering),
-│                         the creator's initials, and a short description separated by `-`, for example
-│                         `01-dv-eda`.
-│
-|   └──src             <- Source code for use in this project.
-|      │
-|      ├── __init__.py <- Makes this a Python module
-|      ├── config.py   <- Basic project settings
-|      └── plots.py    <- Scripts for exploratory and results-oriented visualizations
-|
-├── references         <- Data dictionaries, manuals, and other explanatory material.
-|
-├── reports            <- Analyses exported as HTML, PDF, LaTeX, and similar formats.
-│   └── images         <- Charts and figures generated for use in reports
-```
+Scored on a test set of 20,000 customers it never saw, the final model catches **65%** of the customers who leave (415 of 640). The price is false alarms: 32% of the customers who stay are flagged too, which is why the team works the list from the riskiest customer down instead of calling everyone flagged.
 
-## Notebooks
+## The decision a recruiter should look for
 
-1. `notebooks/01-dv-eda.ipynb`: exploratory data analysis, statistical tests, and business visualizations.
-2. `notebooks/02-dv-preprocessing-and-modeling.ipynb`: preprocessing, baseline and advanced models, tuning, and evaluation.
+Accuracy is the wrong score here. A model that never flags anyone is 97% accurate and still useless, because it finds none of the customers who leave.
 
-The data dictionary is in `references/01_data_dictionary.md`.
+So the project tries several models and keeps the one that does two jobs at once:
+
+1. It puts the customers who really leave near the top of the list.
+2. A manager can read why a customer is on that list, and what to do about it.
+
+| Model | What it is | Finds the customers who leave | Can a manager read it? |
+|---|---|---|---|
+| Random guess | Flags people at the real 3.2% rate | The floor. Score about 0.03 | No |
+| **Logistic regression** | One weight per customer habit | **Best. Score about 0.11, roughly 3 times a random guess** | **Yes. Each habit pushes the risk up or down** |
+| LightGBM | A more complex tree model | Close, about 0.10 | No. It does not say which habit mattered |
+| Decision tree, XGBoost, and other standard classifiers | Tried in the same comparison | None beat logistic regression on the ranking | No |
+
+The score in that table is average precision: it only cares about the rare customers who leave, and about whether they rank above everyone else. A random list scores about 0.03. Logistic regression scores about 0.11. LightGBM was close, and both catch about 2 in 3 churners, so the extra complexity did not buy a better list. Logistic regression won the comparison and stayed explainable, which is why the action plan is built on it.
+
+The 20% test was cut off before any choice. The scaler groups, the model comparison, and the grid search use the other 80% only. On the untouched 20%, the model scores **0.103** (random: 0.032), and the riskiest 1 in 5 customers hold **50%** of those who leave.
+
+Because only 3 in 100 customers leave, the chosen model is trained on a balanced sample, with the same number of people who leave and people who stay. That stops it from ignoring the cancellations. The reported probability is then corrected back to the real 3.2% rate.
+
+The corrected probabilities hold up. Scored on customers the model did not train on, a group shown about 2% churns at about 2%, and the riskiest group, shown 10.0%, churns at 11.2%.
+
+![Calibration curve](reports/images/calibration_curve.png)
+
+## What the data says to do
+
+The violet bar in each chart is the group most likely to leave. The dashed line is the 3.2% average.
+
+![Where churn comes from](reports/images/where-churn-comes-from.png)
+
+- Customers who have not logged in for a month leave **3.6 times** more often than customers who logged in this week. Reach them before they go quiet.
+- Customers in their first 6 months leave **3.3 times** more often than customers who have stayed more than 3 years. The first months are where onboarding pays off.
+- Three or more visits to the cancellation page mean a **13.4%** chance of leaving, against **2.6%** for customers who never opened it. That page should offer a pause, a cheaper plan, or a call.
+- Working the list from the top is the point of the model. Contacting the riskiest **1 in 5** customers reaches **53%** of everyone who leaves in the training ranking, and **50%** in the untouched test. Contacting people at random would reach 20%.
+
+The same model gives almost no weight to age, gender, or device. Those are not campaign ideas.
+
+## Where to read the work
+
+| File | What it shows |
+|---|---|
+| `notebooks/01-na-eda.ipynb` | Who the customers are, and which habits differ between people who leave and people who stay |
+| `notebooks/02-na-model.ipynb` | The comparison above, the reason logistic regression was kept, and the action plan |
+| `models/logistic_regression_rus.joblib` | The saved logistic regression |
+| `references/01_data_dictionary.md` | Every column, in plain language |
+
+`notebooks/01-dv-eda.ipynb` and `notebooks/02-dv-preprocessing-and-modeling.ipynb` are the other notebooks in this shared repository.
+
+The model notebook also compares LightGBM and XGBoost, which are in `requirements.txt`. Open the notebooks from the `notebooks/` folder. Paths live in `notebooks/src/config.py`.
 
 ## Environment setup
 
-1. Clone the repository.
-
-    ```bash
-    git clone https://github.com/DafnaVolpin/customer-churn-prediction.git
-    cd customer-churn-prediction
-    ```
-
-2. Create a virtual environment and install the dependencies.
-
-    ```bash
-    python -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    ```
-
-3. Open the notebooks from the `notebooks/` folder so `from src.config import ...` works. File and directory paths are set in `notebooks/src/config.py`.
+```bash
+git clone https://github.com/DafnaVolpin/customer-churn-prediction.git
+cd customer-churn-prediction
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
