@@ -8,7 +8,7 @@ from imblearn.under_sampling import RandomUnderSampler
 
 RANDOM_STATE = 42
 
-
+#1
 def build_classification_pipeline(classifier, preprocessor=None):
     if preprocessor is not None:
         pipeline = Pipeline(
@@ -30,7 +30,7 @@ def build_classification_pipeline(classifier, preprocessor=None):
 
     return model
 
-
+#2
 def train_and_validate_classification_model(
     X,
     y,
@@ -62,7 +62,7 @@ def train_and_validate_classification_model(
 
     return scores
 
-
+#3
 def grid_search_cv_classifier(
     classifier,
     param_grid,
@@ -94,7 +94,7 @@ def grid_search_cv_classifier(
 
     return grid_search
 
-
+#4
 def organize_results(results):
 
     for key, value in results.items():

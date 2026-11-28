@@ -6,7 +6,7 @@ sns.set_theme(palette="bright")
 PALETTE = "coolwarm"
 SCATTER_ALPHA = 0.2
 
-
+#1
 def plot_coefs(df_coefs, title="Coefficients"):
     df_coefs.plot.barh(figsize=(10, 15))
     plt.title(title)
@@ -15,7 +15,7 @@ def plot_coefs(df_coefs, title="Coefficients"):
     plt.gca().get_legend().remove()
     plt.show()
 
-
+#2
 def plot_compare_metrics_model(df_results):
     fig, axs = plt.subplots(4, 2, figsize=(9, 9), sharex=True)
 
