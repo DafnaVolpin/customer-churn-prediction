@@ -35,7 +35,7 @@ raw CSV
   -> joblib pipeline + reports/decision/
 ```
 
-Reusable logic lives in `notebooks/src/`. Notebooks keep the earlier exploration. `notebooks/01-na-model.ipynb` is a historical benchmark: its discount table used test outcomes to set the discount, and that rule is retired. `app/streamlit_app.py` reads the saved artifacts and does not refit.
+Reusable logic lives in `notebooks/src/`. Notebooks keep the earlier exploration. `notebooks/01-na-model.ipynb` is a historical benchmark: its discount table used test outcomes to set the discount, and that rule is retired. `notebooks/01-na-shap.ipynb` explains the saved ranker with the same SHAP sample the study writes. It does not refit. `app/streamlit_app.py` reads the saved artifacts and does not refit.
 
 ## Model comparison
 
