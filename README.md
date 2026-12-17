@@ -76,11 +76,11 @@ SHAP on the uncalibrated logistic ranker, mean absolute value on a validation sa
 
 For each customer the expected incremental profit is:
 
-`probability × 0.40 × (0.70 × 12 × monthly bill) − 20`
+`probability × 0.40 × (0.70 × 12 × monthly bill) − 0.80`
 
 The 0.40, the 0.70, the $0.80, and the $400 budget are assumptions. Ranking by this value beats ranking by probability alone on the validation customers ($10,183 versus $6,617 of expected profit). The frozen rule keeps positive-value customers, then applies the budget and the capacity cap. The $400 budget is the limit that binds: about 11,000 validation customers have positive value, and the budget pays for 500. A flat $500 margin is a separate scenario (500 validation customers, about $16,902 of expected profit). Those two profit numbers use different margins and are not two measurements of the same campaign.
 
-On the test scores the frozen value rule expects about **$12,116** and contacts **500** people, of whom **54** had already left. The 30 is an evaluation count. It was not used to set the list.
+On the test scores the frozen value rule expects about **$12,116** and contacts **500** people, of whom **54** had already left. The 54 is an evaluation count. It was not used to set the list.
 
 ## An experiment that has not been run
 
