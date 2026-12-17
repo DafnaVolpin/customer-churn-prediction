@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retention policy roadmap</title>
+  <style>
+    :root {
+      --ink: #1a1916;
+      --muted: #5c574e;
+      --line: #e4dfd4;
+      --paper: #f7f6f2;
+      --card: #ffffff;
+      --amber: #8a5a00;
+      --amber-bg: #f8f1e3;
+      --green: #1f6b45;
+      --green-bg: #e7f3ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 17px/1.5 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    }
+    header, main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header { padding-top: 48px; }
+    .kicker {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    h1 { font-weight: 500; font-size: 42px; line-height: 1.15; margin: 0 0 16px; }
+    h2 {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 48px 0 16px;
+    }
+    h3 { font-weight: 500; font-size: 22px; margin: 0 0 8px; }
+    p { margin: 0 0 12px; }
+    .lede { max-width: 68ch; color: var(--ink); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
+    .metric, .card, .step, .subject {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .metric { padding: 16px 18px; }
+    .metric b { display: block; font-size: 28px; font-weight: 500; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+    .metric span { color: var(--muted); font-size: 14px; }
+    .note {
+      background: var(--amber-bg);
+      border-left: 4px solid var(--amber);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 16px 0 0;
+      font-size: 15px;
+    }
+    ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .step { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 14px 16px; }
+    .step .n {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 20px;
+      color: var(--muted);
+    }
+    .step strong { font-weight: 500; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card, .subject { padding: 16px 18px 18px; }
+    .card p, .subject p { color: var(--muted); font-size: 15px; }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+    li { margin: 4px 0; }
+    .tag {
+      display: inline-block;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      background: var(--green-bg);
+      color: var(--green);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+    .tag.warn { background: var(--amber-bg); color: var(--amber); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+    th { font-family: "Avenir Next", "Segoe UI", sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    footer { max-width: 980px; margin: 0 auto; padding: 28px 24px 48px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 800px) {
+      h1 { font-size: 32px; }
+      .metrics, .grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: white; }
+      .metric, .card, .step, .subject { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Executive roadmap · subscription snapshot</p>
+    <h1>Who should receive a retention offer</h1>
+    <p class="lede">100,000 customers, a 3.2% leave rate. A model that contacts nobody is right on 96.8% of rows and saves no one. This study ranks who is more likely to leave, then freezes one offer rule before the test labels are read.</p>
+    <div class="metrics">
+      <div class="metric"><b>0.105</b><span>Test average precision. A shuffled list scores 0.032. Bootstrap 0.090 to 0.124.</span></div>
+      <div class="metric"><b>500</b><span>Test customers contacted by the frozen rule. 54 of them had already left.</span></div>
+      <div class="metric"><b>$12,116</b><span>Expected profit on that test list. Not cash. The save rate was not measured.</span></div>
+      <div class="metric"><b>Logistic</b><span>Selected model. Unweighted, C = 1. XGBoost’s lead sat inside its fold noise.</span></div>
+    </div>
+    <p class="note"><strong>Assumptions in the dollars.</strong> Offer cost $0.80. Budget $400. Save rate 40%. Contribution share 70% of the annual bill. A separate flat $500 margin is a different scenario, not a second measurement of this campaign.</p>
+  </header>
+
+  <main>
+    <h2>How it was built</h2>
+    <ol class="steps">
+      <li class="step"><span class="n">01</span><div><strong>Start from the raw file.</strong> <code>subscription_churn_dataset.csv</code>. The treated parquet is not the training input. 100,000 rows kept. No duplicate customer id.</div></li>
+      <li class="step"><span class="n">02</span><div><strong>Drop three columns before any model.</strong> <code>customer_id</code> is an identifier. <code>total_revenue</code> equals tenure times the monthly bill. <code>signup_date</code> has no clock and no snapshot date, and calendar pieces of it do not separate leavers.</div></li>
+      <li class="step"><span class="n">03</span><div><strong>Lock the test customers first.</strong> Stratified 30% test (30,000), then 25% of the remainder as validation (17,500). Seed 42. There is no churn date, so this is not a time split. The same partition was already inspected, so the test is a final check, not a new cohort.</div></li>
+      <li class="step"><span class="n">04</span><div><strong>Fit the preprocessor inside each fold.</strong> One-hot for nominal columns, a fixed order for contract and activity trend, and a scaler chosen on the training rows of that fold. The test rows do not vote on the scaler.</div></li>
+      <li class="step"><span class="n">05</span><div><strong>Compare models on the same three training folds.</strong> The grade is average precision. A more complex model is kept only when its lead over logistic regression clears its own fold standard deviation.</div></li>
+      <li class="step"><span class="n">06</span><div><strong>Ablate columns with that rule.</strong> Dropping cancellation-page visits costs more than the fold noise, so the column stays, with the timing caveat. Two engineered columns do not clear the bar, so they stay out.</div></li>
+      <li class="step"><span class="n">07</span><div><strong>Keep the plain logistic regression.</strong> A search over C in {0.1, 1, 10} reached 0.110 and did not clear the fold noise. Resampling inside the logistic folds did not beat the unweighted model.</div></li>
+      <li class="step"><span class="n">08</span><div><strong>Calibrate on the training customers, judge on validation.</strong> Sigmoid wins on Brier score. It changes that score only in the fourth decimal versus the raw logistic.</div></li>
+      <li class="step"><span class="n">09</span><div><strong>Freeze the offer on validation scores and prices.</strong> Rank by expected value. Then apply the budget and the capacity cap. The test labels are read only after the rule is frozen.</div></li>
+      <li class="step"><span class="n">10</span><div><strong>Explain, do not refit, in the app.</strong> SHAP describes the uncalibrated ranker on 400 validation customers. Streamlit reads the saved files.</div></li>
+    </ol>
+
+    <h2>Features that entered the model</h2>
+    <p class="lede">The selected set is called <strong>base</strong>. Every column below is an input. The five with the largest mean absolute SHAP on the validation sample are marked. SHAP describes the ranker. It is not a cause.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Tenure and product use</h3>
+        <ul>
+          <li><code>tenure_months</code> — largest mean |SHAP|, 0.486</li>
+          <li><code>last_login_days_ago</code> — 0.317</li>
+          <li><code>feature_usage_score</code> — 0.281</li>
+          <li><code>logins_per_month</code></li>
+          <li><code>avg_session_duration_min</code></li>
+          <li><code>activity_trend</code> — Declining, Stable, Increasing</li>
+          <li><code>has_downloaded_content</code></li>
+          <li><code>primary_device</code></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Plan and bill</h3>
+        <ul>
+          <li><code>subscription_tier</code></li>
+          <li><code>contract_type</code> — Monthly, Quarterly, Annual</li>
+          <li><code>monthly_charges</code> — also the price in the offer math</li>
+          <li><code>discount_percentage</code></li>
+          <li><code>payment_method</code></li>
+          <li><code>payment_failures_count</code></li>
+          <li><code>auto_renew</code></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Support and voice of customer</h3>
+        <ul>
+          <li><code>support_tickets_opened</code></li>
+          <li><code>unresolved_tickets</code></li>
+          <li><code>complaints_filed</code></li>
+          <li><code>avg_resolution_time_hours</code></li>
+          <li><code>csat_score</code></li>
+          <li><code>nps_score</code></li>
+          <li><code>survey_completed</code></li>
+          <li><code>survey_feedback_sentiment</code></li>
+          <li><code>product_feedback_score</code></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Marketing and cancellation intent</h3>
+        <ul>
+          <li><code>emails_sent_last_30d</code></li>
+          <li><code>email_open_rate_pct</code> — mean |SHAP| 0.231</li>
+          <li><code>email_click_rate_pct</code></li>
+          <li><code>promotional_opt_in</code></li>
+          <li><code>referrals_made</code></li>
+          <li><code>cancellation_page_visits</code> — mean |SHAP| 0.331. Timing versus the decision to cancel is unknown.</li>
+          <li><code>age</code>, <code>gender</code>, <code>country</code></li>
+        </ul>
+      </article>
+    </div>
+
+    <h2>Features that were checked and left out</h2>
+    <table>
+      <thead>
+        <tr><th>Column or transform</th><th>Why it is not in the model</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>customer_id</code></td><td>Identifier. No duplicate ids.</td></tr>
+        <tr><td><code>total_revenue</code></td><td>Equals tenure times the monthly bill. Max gap about 1e-12.</td></tr>
+        <tr><td><code>signup_date</code></td><td>Date only, no hour. Year, month, season, and weekday do not separate churn beyond the base rate. Account age is already <code>tenure_months</code>.</td></tr>
+        <tr><td><code>nps_missing</code>, <code>support_friction</code></td><td>Pre-specified engineered columns. On the leading tree they did not clear one fold standard deviation.</td></tr>
+        <tr><td>Click given open, unresolved share, days per login, session volume, open volume</td><td>Checked later on the training folds only. Best lift was 0.0002 on a logistic average precision of 0.110 ± 0.005.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Techniques, by subject</h2>
+    <div class="grid">
+      <article class="subject">
+        <span class="tag">Question and metric</span>
+        <h3>Average precision, not accuracy</h3>
+        <p>Accuracy rewards a model that contacts nobody. Average precision scores the ranking of the rare class and does not need a cutoff. Precision, recall, and lift describe a list length. They did not choose the model or the offer.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Imbalance</span>
+        <h3>3.2% leave rate</h3>
+        <p>Inside the logistic folds: class weight 0.106, random oversample 0.107, undersample 0.103, SMOTE 0.102. None beat the unweighted logistic at 0.110. No uplift model: the file has no randomized offer.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Leakage and integrity</span>
+        <h3>Split before any target-informed choice</h3>
+        <p>Association tests on the training customers only. Chi-square, Cramér’s V, Bonferroni. Activity trend is the strongest categorical association, V = 0.041. A weak association does not drop a column. Scaler choice is fit inside the fold.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Validation design</span>
+        <h3>Stratified random split</h3>
+        <p>30% test, then validation from the remainder. Three stratified folds on the training customers, seed 42. Nested check on a shortlist of three models: logistic, class-weight logistic, histogram gradient boosting. Outer average precision 0.107, 0.099, 0.116. Not a search of every model.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Representation</span>
+        <h3>Encoding and scaling</h3>
+        <p>One-hot with unknown categories ignored. Ordinal encoding for contract and activity trend. Numeric columns are median-imputed, then power, min-max, or standard scaled from skew and kurtosis measured on the rows of that fit.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Model selection</span>
+        <h3>Simplicity against fold noise</h3>
+        <p>Same three folds for every candidate. XGBoost 0.115 ± 0.012, histogram gradient boosting 0.114 ± 0.015, logistic 0.110 ± 0.006, class-weight logistic 0.106, random forest 0.104, LightGBM 0.103, dummy prior 0.032. The tree lead does not clear its fold standard deviation, so logistic stays. A short search of C does not clear it either.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Calibration</span>
+        <h3>Sigmoid on validation Brier</h3>
+        <p>Sigmoid Brier 0.02981. Isotonic 0.02984. Uncalibrated 0.02982. The class-weight scores from an earlier notebook are a rank, not a probability, and are not mixed into this Brier.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Uncertainty</span>
+        <h3>Bootstrap, 300 draws, seed 42</h3>
+        <p>Validation average precision mean 0.113, interval 0.095 to 0.132. Test mean 0.106, interval 0.090 to 0.124. The published test point is 0.105.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Explainability</span>
+        <h3>SHAP on the uncalibrated ranker</h3>
+        <p>Linear explainer, because the classifier is logistic. Background is a sample of 400 validation rows. Values are pieces of the raw score, not of the calibrated probability. Local file keeps the three highest and three lowest calibrated scores in that sample.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Decision</span>
+        <h3>Expected value, then caps</h3>
+        <p>Probability × 0.40 × (0.70 × 12 × monthly bill) − 0.80. Ranking by this value beats ranking by probability on validation: about $10,183 versus $6,617. Frozen rule: 500 validation customers, the number the $400 budget pays for. Same rule on test: 500 customers, about $12,116, 54 observed leavers. The flat $500 scenario is separate: 500 validation customers, about $16,902.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Experiment design</span>
+        <h3>Not run</h3>
+        <p>Inside the validation target list, historical churn is 11.0%. A two-point absolute drop, 5% significance, 80% power, needs about 3,529 customers per arm. The list has 500 people, so on the order of 8 waves. Analyze by intention to treat.</p>
+      </article>
+      <article class="subject">
+        <span class="tag">Monitoring</span>
+        <h3>A simulated shift, not production</h3>
+        <p>Population stability index on <code>last_login_days_ago</code> after adding 30 days to a copy of the training column. PSI about 12.4. No alert threshold is claimed. Nothing was deployed to Vertex AI.</p>
+      </article>
+    </div>
+
+    <h2>What the held-out list looks like</h2>
+    <p class="lede">These operating points describe the frozen scores on the 30,000 test customers. They were not used to pick the model or the offer. Test ROC-AUC is 0.738. Test Brier is 0.030.</p>
+    <table>
+      <thead>
+        <tr><th>List</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Lift</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Top 1%</td><td class="num">20.3%</td><td class="num">6.4%</td><td class="num">6.4×</td></tr>
+        <tr><td>Top 5%</td><td class="num">13.1%</td><td class="num">20.5%</td><td class="num">4.1×</td></tr>
+        <tr><td>Top 10%</td><td class="num">10.7%</td><td class="num">33.5%</td><td class="num">3.4×</td></tr>
+        <tr><td>Top 20%</td><td class="num">8.1%</td><td class="num">50.3%</td><td class="num">2.5×</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The recommended contact list is the value rule, 500 people, not the top 20%. The top 20% is a description of the ranking.</p>
+  </main>
+  <footer>
+    Figures are the saved study artifacts: three training folds for model choice, validation for the offer, one test evaluation after the rule was frozen. Expected profit uses the assumptions above. It is not a forecast of cash.
+  </footer>
+</body>
+</html>

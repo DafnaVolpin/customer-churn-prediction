@@ -29,8 +29,8 @@
     },
     "reason": "The search lead does not clear one fold standard deviation of the baseline."
   },
-  "fit_seconds": null,
-  "validation_score_seconds": null,
+  "fit_seconds": 0.3200004159589298,
+  "validation_score_seconds": 0.03226916596759111,
   "calibration_method": "sigmoid",
   "calibration_validation": {
     "sigmoid": {
@@ -49,34 +49,37 @@
     "mean": 0.11321242583472407,
     "low": 0.09543727412745255,
     "high": 0.13189149136510037,
-    "draws": 300
+    "draws": 300,
+    "paired_difference_mean": -0.013839116766386035,
+    "paired_difference_low": -0.028321078861805748,
+    "paired_difference_high": 0.0006907893528043959
   },
   "policy": {
-    "offer_cost": 20.0,
+    "offer_cost": 0.8,
     "contribution_rate": 0.7,
     "incremental_retention_rate": 0.4,
-    "max_budget": 200000.0,
+    "max_budget": 400.0,
     "max_capacity_fraction": 0.5,
     "constant_margin": 500.0,
     "rank_by": "expected_value",
     "cutoff": 0.0,
-    "validation_customers": 172,
-    "validation_expected_profit": 2245.30627584007,
-    "probability_rank_profit": 586.5697515637722,
-    "value_rank_profit": 2245.30627584007
+    "validation_customers": 500,
+    "validation_expected_profit": 10182.83468422949,
+    "probability_rank_profit": 6616.725190977529,
+    "value_rank_profit": 10182.83468422949
   },
   "constant_margin_scenario": {
-    "customers": 821,
-    "expected_churners": 121.78740245998031,
-    "expected_retained": 48.71496098399213,
-    "contribution": 24357.480491996062,
-    "cost": 16420.0,
-    "profit": 7937.4804919960625,
-    "roi": 0.4834031968328905,
-    "score_cutoff": 0.10005577543211193,
-    "fraction": 0.046914285714285714
+    "customers": 500,
+    "expected_churners": 86.50807204743062,
+    "expected_retained": 34.60322881897225,
+    "contribution": 17301.614409486123,
+    "cost": 400.0,
+    "profit": 16901.614409486123,
+    "roi": 42.25403602371531,
+    "score_cutoff": 0.12252617793652554,
+    "fraction": 0.02857142857142857
   },
-  "validation_policy_profit": 2245.3062758400706,
+  "validation_policy_profit": 10182.834684229485,
   "test_average_precision": 0.1049045259867801,
   "test_roc_auc": 0.7380883049242425,
   "test_brier": 0.029922203210730337,
@@ -87,14 +90,14 @@
     "high": 0.12425845057989675,
     "draws": 300
   },
-  "test_policy_customers": 267,
-  "test_policy_expected_profit": 3196.1854304170056,
-  "test_policy_observed_churners": 30,
+  "test_policy_customers": 500,
+  "test_policy_expected_profit": 12116.458182056675,
+  "test_policy_observed_churners": 54,
   "experiment": {
-    "control_rate_in_validation_target": 0.18604651162790697,
+    "control_rate_in_validation_target": 0.11,
     "absolute_drop": 0.02,
-    "per_arm": 5689,
-    "validation_targeted_customers": 172,
+    "per_arm": 3529,
+    "validation_targeted_customers": 500,
     "completed": false
   },
   "monitoring": {
@@ -114,18 +117,12 @@
       "logistic",
       "hist_gradient_boosting",
       "logistic"
-    ],
-    "shortlist": [
-      "logistic",
-      "logistic_class_weight",
-      "hist_gradient_boosting"
-    ],
-    "note": "Inner folds use the same simplicity rule as the flat comparison. This is a stability check of that shortlist, not a search over every model."
+    ]
   },
   "limitations": [
     "No churn date, so the split is random and stratified. It is not temporal validation.",
     "This test split was already inspected in earlier iterations. It is not an external cohort.",
-    "The 40 percent retention rate, 70 percent contribution share, $20 offer cost, and $500 flat margin are assumptions.",
+    "The 40 percent retention rate, 70 percent contribution share, $0.80 offer cost, $400 budget, and $500 flat margin are assumptions.",
     "SHAP describes the uncalibrated ranker. It is not a causal effect.",
     "The simulated PSI is not production monitoring.",
     "Nothing was deployed to Vertex AI."

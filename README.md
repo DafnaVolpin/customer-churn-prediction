@@ -4,7 +4,7 @@ A subscription snapshot has 100,000 customers and a 3.2% leave rate. A model tha
 
 The selected model is an unweighted logistic regression. A short random search did not clear the fold noise, so the penalty stays at `C = 1`. Sigmoid calibration is applied because it had the better validation Brier score. On the held-out 30,000 customers, average precision is **0.105** (bootstrap 95% interval **0.090 to 0.124**). A shuffled list scores **0.032**.
 
-The offer rule is frozen on the validation scores before the test labels are read. Under a hypothetical $20 offer cost, a 40% save rate, and a 70% contribution share of the annual bill, the rule contacts customers with positive expected value, expensive plans first. That is **172** validation customers and about **$2,245** of expected profit. The same frozen rule contacts **267** test customers. Those dollars are not cash. The save rate was not measured.
+The offer rule is frozen on the validation scores before the test labels are read. Under a hypothetical $0.80 offer cost, a $400 budget, a 40% save rate, and a 70% contribution share of the annual bill, the rule contacts customers with positive expected value, expensive plans first, until the budget runs out. That is **500** validation customers and about **$10,183** of expected profit. The same frozen rule contacts **500** test customers. Those dollars are not cash. The save rate was not measured.
 
 ## Why accuracy is the wrong score
 
@@ -78,13 +78,13 @@ For each customer the expected incremental profit is:
 
 `probability × 0.40 × (0.70 × 12 × monthly bill) − 20`
 
-The 0.40, the 0.70, and the $20 are assumptions. Ranking by this value beats ranking by probability alone on the validation customers ($2,245 versus $587 of expected profit). The frozen rule keeps positive-value customers, then applies the budget and the capacity cap. A flat $500 margin is a separate scenario (821 validation customers, about $7,937 of expected profit). Those two profit numbers use different margins and are not two measurements of the same campaign.
+The 0.40, the 0.70, the $0.80, and the $400 budget are assumptions. Ranking by this value beats ranking by probability alone on the validation customers ($10,183 versus $6,617 of expected profit). The frozen rule keeps positive-value customers, then applies the budget and the capacity cap. The $400 budget is the limit that binds: about 11,000 validation customers have positive value, and the budget pays for 500. A flat $500 margin is a separate scenario (500 validation customers, about $16,902 of expected profit). Those two profit numbers use different margins and are not two measurements of the same campaign.
 
-On the test scores the frozen value rule expects about **$3,196** and contacts **267** people, of whom **30** had already left. The 30 is an evaluation count. It was not used to set the list.
+On the test scores the frozen value rule expects about **$12,116** and contacts **500** people, of whom **54** had already left. The 30 is an evaluation count. It was not used to set the list.
 
 ## An experiment that has not been run
 
-Inside the validation target list, historical churn is 18.6%. Detecting a two-point absolute drop, at 5% significance and 80% power, needs about **5,689** customers per arm. The list has **172** people, so one wave is not enough: on the order of **34** eligible waves, or a wider eligible population. Randomize 50/50 inside the band, stratified by score and plan, and analyze by intention to treat. The dataset has no randomized offer, so no uplift model is trained. A high score means a higher modeled chance of leaving if nothing is done. It does not mean the offer will change that customer's mind.
+Inside the validation target list, historical churn is 11.0%. Detecting a two-point absolute drop, at 5% significance and 80% power, needs about **3,529** customers per arm. The list has **500** people, so one wave is not enough: on the order of **8** eligible waves, or a wider eligible population. Randomize 50/50 inside the band, stratified by score and plan, and analyze by intention to treat. The dataset has no randomized offer, so no uplift model is trained. A high score means a higher modeled chance of leaving if nothing is done. It does not mean the offer will change that customer's mind.
 
 ## Reproduce
 
