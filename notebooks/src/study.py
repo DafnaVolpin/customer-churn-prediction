@@ -57,10 +57,10 @@ from src.offer_policy import (
 
 OPERATIONAL_FRACTIONS = (0.01, 0.02, *CAMPAIGN_FRACTIONS)
 POLICY = {
-    "offer_cost": 20.0,
+    "offer_cost": 0.80,
     "contribution_rate": 0.70,
     "incremental_retention_rate": 0.40,
-    "max_budget": 200_000.0,
+    "max_budget": 400.0,
     "max_capacity_fraction": 0.50,
     "constant_margin": 500.0,
 }
@@ -585,7 +585,7 @@ def run_study(smoke=False, output_dir=None):
         "limitations": [
             "No churn date, so the split is random and stratified. It is not temporal validation.",
             "This test split was already inspected in earlier iterations. It is not an external cohort.",
-            "The 40 percent retention rate, 70 percent contribution share, $20 offer cost, and $500 flat margin are assumptions.",
+            "The 40 percent retention rate, 70 percent contribution share, $0.80 offer cost, $400 budget, and $500 flat margin are assumptions.",
             "SHAP describes the uncalibrated ranker. It is not a causal effect.",
             "The simulated PSI is not production monitoring.",
             "Nothing was deployed to Vertex AI.",

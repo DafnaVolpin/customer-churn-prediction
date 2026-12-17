@@ -81,7 +81,7 @@ def page_overview(summary):
     st.markdown(
         f"""
         <div class="note"><strong>Assumptions, not measurements.</strong>
-        Offer cost {money(policy['offer_cost'])}. Retention effectiveness {policy['incremental_retention_rate']:.0%}.
+        Offer cost ${policy['offer_cost']:,.2f}. Budget {money(policy['max_budget'])}. Retention effectiveness {policy['incremental_retention_rate']:.0%}.
         Contribution share of the annual bill {policy['contribution_rate']:.0%}.
         Rank by {policy['rank_by'].replace('_', ' ')}.
         The 40 percent save rate was not observed.</div>
@@ -170,10 +170,10 @@ def page_simulator(summary):
     st.subheader("Validation simulator")
     st.caption("Sliders re-score the validation customers. They do not read the test labels, and they do not refit the model.")
     scores = load_scores("scores_validation.parquet")
-    cost = st.number_input("Offer cost ($)", min_value=0.0, value=float(summary["policy"]["offer_cost"]), step=1.0)
+    cost = st.number_input("Offer cost ($)", min_value=0.0, value=float(summary["policy"]["offer_cost"]), step=0.1, format="%.2f")
     rate = st.slider("Assumed retention effectiveness", 0.05, 0.8, float(summary["policy"]["incremental_retention_rate"]), 0.05)
     contribution = st.slider("Assumed contribution share of the annual bill", 0.1, 1.0, float(summary["policy"]["contribution_rate"]), 0.05)
-    budget = st.number_input("Budget ($)", min_value=0.0, value=float(summary["policy"]["max_budget"]), step=1000.0)
+    budget = st.number_input("Budget ($)", min_value=0.0, value=float(summary["policy"]["max_budget"]), step=100.0)
     capacity = st.slider("Capacity fraction", 0.01, 0.5, float(summary["policy"]["max_capacity_fraction"]), 0.01)
     policy = {
         "offer_cost": cost,

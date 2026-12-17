@@ -27,10 +27,10 @@ from sklearn.preprocessing import (
 
 CAMPAIGN_FRACTIONS = (0.05, 0.10, 0.15, 0.20, 0.30, 0.50)
 DEFAULT_ASSUMPTIONS = {
-    "cost_per_offer": 20.0,
+    "cost_per_offer": 0.80,
     "contribution_margin": 500.0,
     "incremental_retention_rate": 0.40,
-    "max_budget": 200_000.0,
+    "max_budget": 400.0,
     "max_capacity_fraction": 0.50,
 }
 RANDOM_STATE = 42
@@ -212,7 +212,7 @@ def feasible_customer_limit(n_customers, budget, cost, capacity_fraction):
     by_capacity = k_for_fraction(n_customers, capacity_fraction)
     if cost <= 0:
         return by_capacity
-    by_budget = int(budget // cost)
+    by_budget = int(np.floor(budget / cost + 1e-9))
     return max(0, min(n_customers, by_capacity, by_budget))
 
 

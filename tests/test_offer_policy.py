@@ -62,6 +62,9 @@ class OfferPolicyTests(unittest.TestCase):
         self.assertEqual(capped["customers"], 1)
         self.assertEqual(feasible_customer_limit(4, budget=10_000, cost=20, capacity_fraction=0.25), 1)
 
+    def test_budget_rounding_keeps_the_last_whole_offer(self):
+        self.assertEqual(feasible_customer_limit(10_000, budget=400, cost=0.80, capacity_fraction=1), 500)
+
     def test_break_even_rate(self):
         rate = break_even_retention_rate(expected_churners=0.5, customers=1, cost=20, margin=500)
         self.assertAlmostEqual(rate, 0.08)
